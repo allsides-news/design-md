@@ -1,0 +1,1 @@
+Write a summarry of the changes on this branch into PR description in Markdown format. If PR is still not created, run /pr command. If PR description exists, re-write based on all the up-to-date changes in the branch.

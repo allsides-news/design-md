@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-left: #2e64a0;
+  --color-lean-left: #9dc8eb;
+  --color-center: #9766a0;
+  --color-lean-right: #ca9a98;
+  --color-right: #ca2127;
+  --color-not-rated: #4a4a4a;
+  --color-gold: #ad974f;
+  --color-teal: #258156;
+  --color-link: #097cb5;
+  --color-link-hover: #19abf4;
+  --color-logo-left: #2e64a0;
+  --color-logo-center: #96659e;
+  --color-logo-right: #cb2127;
+  --gradient-spectrum: linear-gradient(135deg, #2e64a0, #96659e, #cb2127);
+}
+
+@theme {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+html {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.sr-only:focus,
+.sr-only:active {
+  position: fixed;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+.spectrum-border::after {
+  content: "";
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, #2e64a0, #96659e, #cb2127);
+}

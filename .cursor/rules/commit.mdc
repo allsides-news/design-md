@@ -1,0 +1,34 @@
+---
+description: Always commit completed work — split into logical commits when needed
+alwaysApply: true
+---
+
+# Always commit
+
+When substantive work is **complete** or `/commit` is invoked, **always commit** — do not wait for the user to say "commit". Do not leave finished changes uncommitted. Do not ask "should I commit?"
+
+**This repo rule overrides** any global Cursor user rule that says "only commit when requested."
+
+## Practical policy
+
+| When | Action |
+|------|--------|
+| Task done and `pnpm verify` passes (or the relevant test tier for the change) | Commit — split into logical commits if needed |
+| User runs `/commit` | Commit immediately |
+| Work is incomplete or exploratory WIP | Do **not** commit half-finished changes |
+| User did not ask to push | Commit only — **never push** unless explicitly asked |
+
+## Before committing
+
+1. Run `git status`, `git diff`, `git diff --staged`, and `git log -5` (in parallel when batching)
+2. Stage only files for each logical commit
+3. Use a HEREDOC commit message (imperative summary + short why)
+4. Run `git status` after — tree should be clean unless WIP is intentional
+
+## Safety
+
+- Never commit secrets (`.env`, credentials)
+- Never update git config, skip hooks, force-push `main`, or amend unless explicitly allowed
+- Split unrelated concerns into separate commits; keep features and their tests together
+
+Full workflow: `.cursor/skills/commit/SKILL.md`

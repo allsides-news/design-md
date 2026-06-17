@@ -1,0 +1,1 @@
+Please leave @greptileai comment in github PR to trigger Greptile. After 5 minutes check every minute for Greptile to leave a review; check the PR for the review and fix the issues, resolve any comments left by Greptile, push updates, leave @greptileai comment, and repeat until the confidence score is at least 4/5 or there are no more feedback comments.
