@@ -943,7 +943,7 @@ export function DesignSystemShowcase() {
         {/* Footer CTA */}
         <section className="py-16">
           <div className="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800">
-            <div className="grid md:grid-cols-2">
+            <div className="grid md:grid-cols-2 md:items-stretch">
               <div className="p-8 md:p-12">
                 <h2 className="mb-3 text-2xl font-medium text-balance text-neutral-900 dark:text-neutral-50">
                   Help students see the full picture
@@ -962,7 +962,7 @@ export function DesignSystemShowcase() {
               <img
                 src={UNSPLASH.globe}
                 alt=""
-                className="h-64 w-full object-cover md:h-auto"
+                className="h-64 w-full object-cover md:h-full"
               />
             </div>
           </div>
