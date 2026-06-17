@@ -32,7 +32,7 @@ type SubsectionProps = {
 
 export function Subsection({ title, children }: SubsectionProps) {
   return (
-    <div className="mb-10 last:mb-0">
+    <div className="mt-10 mb-10 first:mt-0 last:mb-0">
       <h3 className="mb-4 border-b border-neutral-200 pb-2 text-xs font-semibold tracking-widest text-neutral-500 uppercase dark:border-neutral-700">
         {title}
       </h3>
