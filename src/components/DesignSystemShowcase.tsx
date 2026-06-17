@@ -861,7 +861,7 @@ export function DesignSystemShowcase() {
           title="Pricing tables"
           description="Plans for schools and districts adopting the media literacy platform."
         >
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3 md:grid-rows-[auto_auto_auto_1fr_auto]">
             {[
               {
                 id: "classroom",
@@ -891,13 +891,13 @@ export function DesignSystemShowcase() {
             ].map((plan) => (
               <div
                 key={plan.id}
-                className={`flex h-full flex-col rounded-2xl border p-6 ${
+                className={`flex flex-col rounded-2xl border p-6 md:row-span-5 md:grid md:grid-rows-subgrid ${
                   plan.featured
                     ? "border-neutral-900 bg-neutral-900 text-white dark:border-neutral-50"
                     : "border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-900"
                 }`}
               >
-                <div className="mb-2 min-h-5">
+                <div>
                   {plan.featured && (
                     <p className="text-xs font-semibold tracking-widest text-neutral-400 uppercase">
                       Most popular
@@ -907,7 +907,7 @@ export function DesignSystemShowcase() {
                 <h3 className={`text-xl font-medium ${plan.featured ? "text-white" : "text-neutral-900 dark:text-neutral-50"}`}>
                   {plan.name}
                 </h3>
-                <p className="mt-2 min-h-12">
+                <p className="mt-2 md:mt-0">
                   <span className={`text-3xl font-medium ${plan.featured ? "text-white" : "text-neutral-900 dark:text-neutral-50"}`}>
                     {plan.price}
                   </span>
@@ -915,7 +915,7 @@ export function DesignSystemShowcase() {
                     {plan.period}
                   </span>
                 </p>
-                <ul className={`mt-6 flex-1 space-y-2 text-sm ${plan.featured ? "text-neutral-300" : "text-neutral-700 dark:text-neutral-300"}`}>
+                <ul className={`mt-6 flex-1 space-y-2 self-start text-sm md:mt-0 md:flex-none ${plan.featured ? "text-neutral-300" : "text-neutral-700 dark:text-neutral-300"}`}>
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-start gap-2">
                       <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" strokeWidth={1.5} />
@@ -927,7 +927,7 @@ export function DesignSystemShowcase() {
                   type="button"
                   onClick={() => setSelectedPlan(plan.id)}
                   aria-pressed={selectedPlan === plan.id}
-                  className={`mt-6 w-full rounded px-4 py-2 text-sm font-medium transition-colors duration-150 focus:outline focus:outline-2 focus:outline-offset-2 ${
+                  className={`mt-6 w-full rounded px-4 py-2 text-sm font-medium transition-colors duration-150 focus:outline focus:outline-2 focus:outline-offset-2 md:mt-0 ${
                     plan.featured
                       ? "bg-white text-neutral-900 hover:bg-neutral-100 focus:outline-white"
                       : "bg-neutral-900 text-white hover:bg-neutral-700 focus:outline-neutral-900"
