@@ -1,4 +1,13 @@
 import { useState } from "react";
+import type { LucideIcon } from "lucide-react";
+import {
+  AlertTriangle,
+  Check,
+  ChevronDown,
+  Info,
+  Newspaper,
+  Share2,
+} from "lucide-react";
 import { BiasBadge, BiasRatingIcon } from "./BiasRatingIcon";
 import { ComponentRow, Section, ShowcaseGrid, Subsection } from "./Section";
 
@@ -226,7 +235,7 @@ export function DesignSystemShowcase() {
               aria-label="Share article"
               className="rounded border border-neutral-300 bg-white px-3 py-2 text-neutral-700 transition-colors duration-150 hover:bg-neutral-100 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-300"
             >
-              <i className="fa-regular fa-share-nodes" aria-hidden="true" />
+              <Share2 className="h-4 w-4" aria-hidden="true" strokeWidth={1.5} />
             </button>
           </ComponentRow>
           <ComponentRow label="Bias-colored (semantic)">
@@ -564,25 +573,33 @@ export function DesignSystemShowcase() {
 
           <Subsection title="Toast notifications">
             <div className="flex flex-wrap gap-3">
-              {[
-                { icon: "fa-check", text: "Draft saved." },
-                { icon: "fa-circle-info", text: "Loading lesson…" },
-                { icon: "fa-triangle-exclamation", text: "We couldn't save your work. Check your connection and try again." },
-              ].map((toast) => (
+              {(
+                [
+                  { icon: Check, text: "Draft saved." },
+                  { icon: Info, text: "Loading lesson…" },
+                  {
+                    icon: AlertTriangle,
+                    text: "We couldn't save your work. Check your connection and try again.",
+                  },
+                ] satisfies { icon: LucideIcon; text: string }[]
+              ).map((toast) => {
+                const Icon = toast.icon;
+                return (
                 <div
                   key={toast.text}
                   className="flex max-w-xs items-start gap-3 rounded border border-neutral-200 bg-white p-3 shadow-sm dark:border-neutral-700 dark:bg-neutral-900"
                 >
-                  <i className={`fa-regular ${toast.icon} mt-0.5 text-neutral-500`} aria-hidden="true" />
+                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" aria-hidden="true" strokeWidth={1.5} />
                   <p className="text-sm text-neutral-700 dark:text-neutral-300">{toast.text}</p>
                 </div>
-              ))}
+              );
+              })}
             </div>
           </Subsection>
 
           <Subsection title="Empty state">
             <div className="rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 p-8 text-center dark:border-neutral-600 dark:bg-neutral-800">
-              <i className="fa-regular fa-newspaper mb-3 text-2xl text-neutral-400" aria-hidden="true" />
+              <Newspaper className="mx-auto mb-3 h-8 w-8 text-neutral-400" aria-hidden="true" strokeWidth={1.5} />
               <p className="mb-1 text-base font-semibold text-neutral-900 dark:text-neutral-50">
                 No assignments yet
               </p>
@@ -665,9 +682,10 @@ export function DesignSystemShowcase() {
                     className="flex w-full items-center justify-between px-4 py-3 text-left text-base font-semibold text-neutral-900 transition-colors duration-150 hover:bg-neutral-50 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-800"
                   >
                     {item.q}
-                    <i
-                      className={`fa-regular fa-chevron-down transition-transform duration-150 ${openAccordion === i ? "rotate-180" : ""}`}
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 transition-transform duration-150 ${openAccordion === i ? "rotate-180" : ""}`}
                       aria-hidden="true"
+                      strokeWidth={1.5}
                     />
                   </button>
                   {openAccordion === i && (
@@ -863,7 +881,7 @@ export function DesignSystemShowcase() {
                 <ul className={`my-6 space-y-2 text-sm ${plan.featured ? "text-neutral-300" : "text-neutral-700 dark:text-neutral-300"}`}>
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-start gap-2">
-                      <i className="fa-regular fa-check mt-0.5" aria-hidden="true" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" strokeWidth={1.5} />
                       {f}
                     </li>
                   ))}

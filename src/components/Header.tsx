@@ -1,3 +1,4 @@
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
 const NAV_ITEMS = [
@@ -53,10 +54,11 @@ export function Header() {
           className="rounded border border-neutral-600 px-3 py-1.5 text-sm font-medium transition-colors duration-150 hover:bg-neutral-800 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-white"
           aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
         >
-          <i
-            className={`fa-regular ${theme === "light" ? "fa-moon" : "fa-sun"}`}
-            aria-hidden="true"
-          />
+          {theme === "light" ? (
+            <Moon className="h-4 w-4" aria-hidden="true" strokeWidth={1.5} />
+          ) : (
+            <Sun className="h-4 w-4" aria-hidden="true" strokeWidth={1.5} />
+          )}
           <span className="ml-2 hidden sm:inline">
             {theme === "light" ? "Dark" : "Light"}
           </span>

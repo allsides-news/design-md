@@ -409,22 +409,28 @@ When building a headline for an original AllSides opinion or analysis piece (not
 
 ## Iconography
 
-AllSides uses **Font Awesome 6 Pro** across all products. Always use Font Awesome icons; do not substitute emoji, Material icons, or other libraries.
+AllSides uses **[Lucide](https://lucide.dev/)** icons across digital products. Always use Lucide; do not substitute emoji, Material icons, Font Awesome, or other libraries.
 
-- Prefer **rounded** icon styles (`fa-light`, `fa-regular`) for UI chrome
-- Use `fa-solid` for emphasis or active states
+- Install via `lucide-react` in React projects
+- Default size: `h-4 w-4` (16px) for inline UI chrome; `h-5 w-5` or `h-6 w-6` for emphasis
+- Default stroke: `strokeWidth={1.5}` for UI chrome; `strokeWidth={2}` for emphasis or active states
 - Icon color follows surrounding text color by default; use bias colors only when tied to a rating
 - Hide decorative icons from screen readers: `aria-hidden="true"`
+- Icon-only buttons must include an `aria-label` on the button — the icon itself stays decorative
 
-```html
-<!-- Decorative icon (hidden from screen readers) -->
-<i class="fa-light fa-newspaper" aria-hidden="true"></i>
+```tsx
+import { Newspaper, Share2 } from "lucide-react";
 
-<!-- Meaningful icon (needs label) -->
+// Decorative icon (hidden from screen readers)
+<Newspaper className="h-4 w-4" aria-hidden="true" strokeWidth={1.5} />
+
+// Meaningful icon (needs label on the control)
 <button aria-label="Share article">
-  <i class="fa-light fa-share-nodes" aria-hidden="true"></i>
+  <Share2 className="h-4 w-4" aria-hidden="true" strokeWidth={1.5} />
 </button>
 ```
+
+Browse the full icon set at [lucide.dev/icons](https://lucide.dev/icons). Prefer simple, recognizable glyphs that read clearly at small sizes.
 
 ---
 
@@ -527,7 +533,7 @@ Standard transition for interactive elements:
 - Left-align body text
 - Use `rounded-none` for news-adjacent content, `rounded` for buttons, `rounded-2xl` for product/app cards
 - Use gradients in contained, purposeful ways (gradient borders, spectrum dividers)
-- Use Font Awesome 6 Pro icons
+- Use Lucide icons (`lucide-react`)
 - Include visible focus indicators on all interactive elements
 - Use the full AllSides logo (logomark + logotype) whenever possible
 

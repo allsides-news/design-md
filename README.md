@@ -19,6 +19,7 @@ Open [http://localhost:5173](http://localhost:5173). Press **d** to toggle dark 
 - Bias rating icons and Left/Center/Right columns
 - Info boxes, toasts, empty states, dialogs
 - Pricing tables and hero sections
+- Lucide icons
 - Dark mode support
 
 ## Verify
