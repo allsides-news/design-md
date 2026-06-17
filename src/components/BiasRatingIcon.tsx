@@ -1,9 +1,23 @@
+import { useTheme } from "./ThemeProvider";
+
 export type BiasRating =
   | "left"
   | "lean-left"
   | "center"
   | "lean-right"
-  | "right";
+  | "right"
+  | "not-rated"
+  | "allsides";
+
+const RATING_FILE_KEY: Record<BiasRating, string> = {
+  left: "bias__left",
+  "lean-left": "bias__leaning-left",
+  center: "bias__center",
+  "lean-right": "bias__leaning-right",
+  right: "bias__right",
+  "not-rated": "bias__not-yet-rated",
+  allsides: "bias__allsides",
+};
 
 const RATING_COLORS: Record<BiasRating, string> = {
   left: "#2D65A1",
@@ -11,6 +25,8 @@ const RATING_COLORS: Record<BiasRating, string> = {
   center: "#9766A0",
   "lean-right": "#CA9A98",
   right: "#CA2127",
+  "not-rated": "#4A4A4A",
+  allsides: "#9766A0",
 };
 
 const RATING_LABELS: Record<BiasRating, string> = {
@@ -19,17 +35,13 @@ const RATING_LABELS: Record<BiasRating, string> = {
   center: "Center",
   "lean-right": "Lean Right",
   right: "Right",
+  "not-rated": "Not yet rated",
+  allsides: "AllSides",
 };
 
-const POSITIONS: BiasRating[] = [
-  "left",
-  "lean-left",
-  "center",
-  "lean-right",
-  "right",
-];
-
-const LETTERS = ["L", "LC", "C", "RC", "R"];
+function biasIconSrc(rating: BiasRating, mode: "light" | "dark") {
+  return `/bias-icons/${RATING_FILE_KEY[rating]}--${mode}-mode.svg`;
+}
 
 type BiasRatingIconProps = {
   rating: BiasRating;
@@ -39,60 +51,28 @@ type BiasRatingIconProps = {
 
 export function BiasRatingIcon({
   rating,
-  variant = "light",
+  variant,
   className = "",
 }: BiasRatingIconProps) {
-  const inactiveOverlay =
-    variant === "light" ? "rgba(0,0,0,0.2)" : "rgba(255,255,255,0.33)";
-  const textColor = variant === "light" ? "#ffffff" : "#171717";
-  const activeIndex = POSITIONS.indexOf(rating);
+  const { theme } = useTheme();
+  const mode = variant ?? (theme === "dark" ? "dark" : "light");
 
   return (
-    <svg
-      width="144"
-      height="24"
-      viewBox="0 0 144 24"
-      role="img"
-      aria-label={`Bias rating: ${RATING_LABELS[rating]}`}
+    <img
+      src={biasIconSrc(rating, mode)}
+      alt={`Bias rating: ${RATING_LABELS[rating]}`}
+      width={144}
+      height={24}
       className={className}
-    >
-      <title>{`Bias rating: ${RATING_LABELS[rating]}`}</title>
-      {POSITIONS.map((pos, i) => {
-        const x = i * 28.8;
-        const isActive = i === activeIndex;
-        return (
-          <g key={pos}>
-            <rect
-              x={x}
-              y="0"
-              width="28.8"
-              height="24"
-              fill={isActive ? RATING_COLORS[pos] : inactiveOverlay}
-            />
-            <text
-              x={x + 14.4}
-              y="16"
-              textAnchor="middle"
-              fill={textColor}
-              fontSize="8"
-              fontWeight="600"
-              fontFamily="Helvetica Neue, Helvetica, Arial, sans-serif"
-            >
-              {LETTERS[i]}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
+    />
   );
 }
 
 export function BiasBadge({ rating }: { rating: BiasRating }) {
-  const color = RATING_COLORS[rating];
   return (
     <span
       className="inline-flex items-center gap-2 rounded px-2 py-0.5 text-xs font-medium text-white"
-      style={{ backgroundColor: color }}
+      style={{ backgroundColor: RATING_COLORS[rating] }}
     >
       {RATING_LABELS[rating]}
     </span>

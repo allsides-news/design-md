@@ -271,8 +271,15 @@ Corner radius signals context and formality. Apply the appropriate radius based 
 
 - Background: `bg-neutral-900` (dark)
 - Text: `text-white`
-- Logo: full AllSides logo (logomark + logotype) in white
+- Logo: full AllSides logo (logomark + logotype) in white — use `/AllSides-logo--dark-mode.svg` on dark backgrounds; `/AllSides-logo--light-mode.svg` on light backgrounds
 - The header is the one place AllSides consistently uses a dark background
+
+```tsx
+import { AllSidesLogo } from "./components/AllSidesLogo";
+
+// Dark nav header
+<AllSidesLogo variant="dark" />
+```
 
 ### Buttons
 
@@ -317,21 +324,33 @@ This transparency is intentional — the icons are designed to sit on any backgr
 | Lean Right | `#CA9A98` |
 | Right | `#CA2127` |
 
-**Usage:** Embed the SVG files directly, or reference them as `<img>` tags. Use the light-mode variant by default; switch to dark-mode variant when on a dark background.
+**Usage:** Reference the SVG files in `/public/bias-icons/`. Use the light-mode variant by default; switch to dark-mode variant when on a dark background.
 
 ```html
 <!-- Light mode -->
-<img src="/icons/bias-left--light.svg" alt="Bias rating: Left" width="144" height="24">
+<img src="/bias-icons/bias__left--light-mode.svg" alt="Bias rating: Left" width="144" height="24">
 
 <!-- Dark mode -->
-<img src="/icons/bias-left--dark.svg" alt="Bias rating: Left" width="144" height="24">
+<img src="/bias-icons/bias__left--dark-mode.svg" alt="Bias rating: Left" width="144" height="24">
 
 <!-- Responsive to color scheme (via picture element) -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/icons/bias-left--dark.svg">
-  <img src="/icons/bias-left--light.svg" alt="Bias rating: Left" width="144" height="24">
+  <source media="(prefers-color-scheme: dark)" srcset="/bias-icons/bias__left--dark-mode.svg">
+  <img src="/bias-icons/bias__left--light-mode.svg" alt="Bias rating: Left" width="144" height="24">
 </picture>
 ```
+
+**Available ratings** (file prefix → label):
+
+| File prefix | Label |
+|---|---|
+| `bias__left` | Left |
+| `bias__leaning-left` | Lean Left |
+| `bias__center` | Center |
+| `bias__leaning-right` | Lean Right |
+| `bias__right` | Right |
+| `bias__not-yet-rated` | Not yet rated |
+| `bias__allsides` | AllSides |
 
 Always provide `alt` text that includes the rating label (e.g., `"Bias rating: Left"`). The icon alone does not convey the rating to screen readers.
 

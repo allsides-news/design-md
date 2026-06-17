@@ -9,6 +9,7 @@ import {
   Share2,
 } from "lucide-react";
 import { BiasBadge, BiasRatingIcon } from "./BiasRatingIcon";
+import { AllSidesLogo } from "./AllSidesLogo";
 import { ComponentRow, Section, ShowcaseGrid, Subsection } from "./Section";
 
 const UNSPLASH = {
@@ -502,14 +503,48 @@ export function DesignSystemShowcase() {
         >
           <Subsection title="Bias rating icons">
             <div className="space-y-4">
-              {(["left", "lean-left", "center", "lean-right", "right"] as const).map(
-                (rating) => (
-                  <div key={rating} className="flex items-center gap-4">
-                    <BiasRatingIcon rating={rating} />
-                    <BiasBadge rating={rating} />
-                  </div>
-                ),
-              )}
+              {(
+                [
+                  "left",
+                  "lean-left",
+                  "center",
+                  "lean-right",
+                  "right",
+                  "not-rated",
+                  "allsides",
+                ] as const
+              ).map((rating) => (
+                <div key={rating} className="flex items-center gap-4">
+                  <BiasRatingIcon rating={rating} />
+                  <BiasBadge rating={rating} />
+                </div>
+              ))}
+            </div>
+          </Subsection>
+
+          <Subsection title="Light and dark variants">
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="border border-neutral-200 bg-white p-4 dark:border-neutral-700">
+                <p className="mb-3 text-sm text-neutral-500">Light mode icon on white</p>
+                <BiasRatingIcon rating="center" variant="light" />
+              </div>
+              <div className="bg-neutral-900 p-4">
+                <p className="mb-3 text-sm text-neutral-400">Dark mode icon on neutral-900</p>
+                <BiasRatingIcon rating="center" variant="dark" />
+              </div>
+            </div>
+          </Subsection>
+
+          <Subsection title="Brand logos">
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="border border-neutral-200 bg-white p-6 dark:border-neutral-700">
+                <p className="mb-4 text-sm text-neutral-500">Light background</p>
+                <AllSidesLogo variant="light" className="h-10" />
+              </div>
+              <div className="bg-neutral-900 p-6">
+                <p className="mb-4 text-sm text-neutral-400">Dark background (nav header)</p>
+                <AllSidesLogo variant="dark" className="h-10" />
+              </div>
             </div>
           </Subsection>
 

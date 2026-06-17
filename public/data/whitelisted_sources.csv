@@ -1,0 +1,45 @@
+source_name,source_type,bias,domain,allsides_url
+ABC News (Online),News Media,Lean Left,http://abcnews.go.com/,https://www.allsides.com/news-source/abc-news-media-bias
+Associated Press,News Media,Left,https://apnews.com/,https://www.allsides.com/news-source/associated-press-media-bias
+Axios,News Media,Lean Left,https://www.axios.com/,https://www.allsides.com/news-source/axios
+BBC News,News Media,Center,http://www.bbc.com/,https://www.allsides.com/news-source/bbc-news-media-bias
+Bloomberg,News Media,Lean Left,http://www.bloomberg.com/,https://www.allsides.com/news-source/bloomberg-media-bias
+Breitbart News,News Media,Right,http://www.breitbart.com/,https://www.allsides.com/news-source/breitbart
+CBS News (Online),News Media,Lean Left,http://www.cbsnews.com/,https://www.allsides.com/news-source/cbs-news-media-bias
+CNBC,News Media,Lean Left,http://cnbc.com,https://www.allsides.com/news-source/cnbc
+CNN Digital,News Media,Lean Left,http://www.cnn.com,https://www.allsides.com/news-source/cnn-media-bias
+Daily Beast,News Media,Left,http://www.thedailybeast.com/,https://www.allsides.com/news-source/daily-beast-media-bias
+Daily Wire,News Media,Right,http://www.dailywire.com/,https://www.allsides.com/news-source/daily-wire
+Fox Business,News Media,Lean Right,http://www.foxbusiness.com/,https://www.allsides.com/news-source/fox-business
+Fox News,News Media,Right,http://www.foxnews.com/,https://www.allsides.com/news-source/fox-news-media-bias
+HuffPost,News Media,Left,http://www.huffingtonpost.com/,https://www.allsides.com/news-source/huffpost
+Jacobin,News Media,Left,https://www.jacobinmag.com/,https://www.allsides.com/news-source/jacobin-media-bias
+Just the News,News Media,Lean Right,https://justthenews.com/,https://www.allsides.com/news-source/just-news-media-bias
+Mother Jones,News Media,Left,http://www.motherjones.com/,https://www.allsides.com/news-source/mother-jones
+MSNBC,News Media,Left,http://www.msnbc.com/,https://www.allsides.com/news-source/msnbc
+National Review,News Media,Right,http://www.nationalreview.com/,https://www.allsides.com/news-source/national-review
+NBC News (Online),News Media,Lean Left,http://www.nbcnews.com/,https://www.allsides.com/news-source/nbc-news-media-bias
+NewsNation,News Media,Center,https://www.newsnationnow.com/,https://www.allsides.com/news-source/newsnation-media-bias
+Newsmax,News Media,Right,http://www.newsmax.com/,https://www.allsides.com/news-source/newsmax-media-bias
+Newsweek,News Media,Center,http://www.newsweek.com/,https://www.allsides.com/news-source/newsweek
+New York Post,News Media,Lean Right,http://www.nypost.com/,https://www.allsides.com/news-source/new-york-post
+NPR,News Media,Lean Left,http://www.npr.org/,https://www.allsides.com/news-source/npr-media-bias
+One America News Network (OAN),News Media,Right,http://www.oann.com/,https://www.allsides.com/news-source/one-america-news-network-media-bias
+Politico,News Media,Lean Left,http://www.politico.com/,https://www.allsides.com/news-source/politico
+Reason,News Media,Lean Right,http://reason.com/,https://www.allsides.com/news-source/reason
+Reuters,News Media,Center,http://www.reuters.com/,https://www.allsides.com/news-source/reuters
+Semafor,News Media,Center,https://www.semafor.com/,https://www.allsides.com/news-source/semafor-media-bias
+Slate,News Media,Left,http://www.slate.com/,https://www.allsides.com/news-source/slate
+Straight Arrow News,News Media,Center,https://straightarrownews.com/,https://www.allsides.com/news-source/straight-arrow-news-media-bias
+The Atlantic,News Media,Left,http://www.theatlantic.com/,https://www.allsides.com/news-source/atlantic
+The Free Press,News Media,Lean Right,https://www.thefp.com/,https://www.allsides.com/news-source/free-press-media-bias
+The Guardian,News Media,Left,https://www.theguardian.com,https://www.allsides.com/news-source/guardian
+The Hill,News Media,Center,https://www.thehill.com,https://www.allsides.com/news-source/hill-media-bias
+The Intercept,News Media,Left,https://theintercept.com,https://www.allsides.com/news-source/intercept
+USA TODAY,News Media,Lean Left,https://www.usatoday.com/,https://www.allsides.com/news-source/usa-today-media-bias
+Vox,News Media,Left,http://www.vox.com,https://www.allsides.com/news-source/vox-news-media-bias
+Wall Street Journal (News),News Media,Center,http://wsj.com/,https://www.allsides.com/news-source/wall-street-journal-media-bias
+Washington Examiner,News Media,Lean Right,http://washingtonexaminer.com/,https://www.allsides.com/news-source/washington-examiner
+Washington Post,News Media,Lean Left,https://www.washingtonpost.com/,https://www.allsides.com/news-source/washington-post-media-bias
+Washington Times,News Media,Lean Right,http://www.washingtontimes.com/,https://www.allsides.com/news-source/washington-times-bias
+ZeroHedge,News Media,Lean Right,http://zerohedge.com,https://www.allsides.com/news-source/zerohedge-media-bias 
