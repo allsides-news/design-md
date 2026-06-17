@@ -413,12 +413,31 @@ When building a headline for an original AllSides opinion or analysis piece (not
 
 ### Links
 
-```html
-<a href="#" class="underline" style="color: var(--color-link)">
-  Link text
-</a>
+Use `var(--color-link)` (`#097CB5`) with `var(--color-link-hover)` (`#19ABF4`) on hover.
 
-<!-- Subdued / nav link -->
+**Inline link** — within body copy:
+
+```tsx
+import { TextLink } from "./components/TextLink";
+
+<TextLink href="/lessons/compare-sources">lesson on source comparison</TextLink>
+```
+
+**Action link** — standalone “read more” / “view all” links with a trailing arrow (`ArrowRight` from Lucide):
+
+```tsx
+<TextLink href="/analysis/state-of-the-union" variant="arrow">
+  Read full comparison
+</TextLink>
+```
+
+- Use `variant="arrow"` for card footers, section exits, and other single-purpose navigation
+- Keep the arrow decorative (`aria-hidden="true"` on the icon); link text must be descriptive on its own
+- Default size: `text-sm` with `h-4 w-4` icon and `gap-1`
+
+**Subdued / nav link** — neutral chrome, not brand blue:
+
+```html
 <a href="#" class="text-neutral-700 hover:text-neutral-900 hover:underline transition-colors">
   Nav link
 </a>

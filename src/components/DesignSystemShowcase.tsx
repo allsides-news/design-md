@@ -11,6 +11,7 @@ import {
 import { BiasBadge, BiasRatingIcon } from "./BiasRatingIcon";
 import { AllSidesLogo } from "./AllSidesLogo";
 import { ComponentRow, Section, ShowcaseGrid, Subsection } from "./Section";
+import { TextLink } from "./TextLink";
 
 const UNSPLASH = {
   capitol:
@@ -138,17 +139,19 @@ export function DesignSystemShowcase() {
           </Subsection>
 
           <Subsection title="Links">
-            <p className="text-base text-neutral-700 dark:text-neutral-300">
-              Read the full{" "}
-              <a href="#" className="underline" style={{ color: "var(--color-link)" }}>
-                lesson on source comparison
-              </a>{" "}
-              or browse{" "}
-              <a href="#" className="text-neutral-700 transition-colors duration-150 hover:text-neutral-900 hover:underline dark:text-neutral-300 dark:hover:text-neutral-50">
-                all assignments
-              </a>
-              .
-            </p>
+            <div className="space-y-4">
+              <p className="text-base text-neutral-700 dark:text-neutral-300">
+                Read the full{" "}
+                <TextLink href="#">lesson on source comparison</TextLink> or browse{" "}
+                <a href="#" className="text-neutral-700 transition-colors duration-150 hover:text-neutral-900 hover:underline dark:text-neutral-300 dark:hover:text-neutral-50">
+                  all assignments
+                </a>
+                .
+              </p>
+              <TextLink href="#" variant="arrow">
+                Read full comparison
+              </TextLink>
+            </div>
           </Subsection>
         </Section>
 
@@ -487,9 +490,9 @@ export function DesignSystemShowcase() {
                   Left-leaning sources emphasized social programs. Right-leaning sources
                   focused on border policy. Center outlets led with bipartisan moments.
                 </p>
-                <a href="#" className="text-sm underline" style={{ color: "var(--color-link)" }}>
+                <TextLink href="#" variant="arrow">
                   Read full comparison
-                </a>
+                </TextLink>
               </div>
             </article>
           </Subsection>
